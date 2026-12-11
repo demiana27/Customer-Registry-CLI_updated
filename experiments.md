@@ -164,8 +164,49 @@ A `while` loop is suitable for interactive CLI applications because it allows us
 
 ---
 
+### 7. Customer ID Validation and Normalization
+
+**Objective:**  
+Ensure that customer IDs are validated and handled consistently across all customer operations.
+
+**Original Problem:**  
+The application accepted customer IDs without checking whether they were empty or contained only whitespace. It also treated IDs with different letter casing or extra spaces as different identifiers.
+
+**Observed Behavior:**  
+For example, `ABC`, `abc`, and `ABC` could be treated as separate customer IDs because the original input was used directly as a dictionary key.
+
+**Root Cause:**  
+Customer IDs were not normalized before being stored or used in dictionary lookup and deletion operations.
+
+**Proposed Solution:**  
+Implemented a reusable `normalize_customer_id()` function that:
+
+- Removes leading and trailing whitespace using `strip()`.
+- Converts letters to uppercase using `upper()`.
+- Rejects empty or whitespace-only IDs using `ValueError`.
+
+Applied this function consistently across the Add, Search, Update, and Delete operations.
+
+**Verification:**  
+Added regression tests to verify:
+
+- Empty and whitespace-only IDs are rejected.
+- Customer IDs are normalized before insertion.
+- Duplicate IDs are detected after normalization.
+- Search, Update, and Delete work with lowercase IDs and extra spaces.
+- Existing customer records remain unchanged when invalid operations are attempted.
+
+All 20 automated tests passed successfully.
+
+**Finding:**  
+Consistent ID normalization prevents duplicate records caused by formatting differences and ensures that all customer operations use the same identifier policy.
+
+---
+
 ## Overall Findings
 
 Through these experiments, I explored how Python dictionaries, conditions, loops, and mutable objects support the implementation of a Customer Registry CLI.
 
 I also understood how basic data operations such as adding, searching, updating, and deleting records can be implemented using Python's built-in features without requiring an external database.
+
+Additionally, I improved customer ID handling by implementing consistent validation and normalization across all CRUD operations and verifying the changes through automated regression tests.

@@ -1,10 +1,24 @@
 
+
 customers = {}
 
+def normalize_customer_id(customer_id):
+    customer_id = customer_id.strip().upper()
+
+    if not customer_id:
+        raise ValueError("Customer ID cannot be empty!")
+
+    return customer_id
 
 def add_customer():
     customer_id = input("Enter customer ID: ")
 
+    try:
+        customer_id = normalize_customer_id(customer_id)
+    except ValueError as error:
+        print(error)
+        return
+    
     if customer_id in customers:
         print("Customer ID already exists!")
         return
@@ -42,7 +56,12 @@ def view_customers():
 
 def search_customer():
     customer_id = input("Enter customer ID to search: ")
-
+    try:
+        customer_id= normalize_customer_id(customer_id)
+    except ValueError as error:
+        print(error)
+        return
+    
     if customer_id in customers:
         details = customers[customer_id]
 
@@ -56,6 +75,11 @@ def search_customer():
 
 def update_customer():
     customer_id = input("Enter customer ID to update: ")
+    try:
+        customer_id = normalize_customer_id(customer_id)
+    except ValueError as error:
+        print(error)
+        return
 
     if customer_id not in customers:
         print("Customer not found.")
@@ -83,7 +107,12 @@ def update_customer():
 
 def delete_customer():
     customer_id = input("Enter customer ID to delete: ")
-
+    try:
+        customer_id = normalize_customer_id(customer_id)
+    except ValueError as error:
+        print(error)
+        return
+    
     if customer_id not in customers:
         print("Customer not found.")
         return
