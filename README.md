@@ -44,3 +44,39 @@ Each customer will have the following information:
 - Interface: Command Line Interface (CLI)
 - Storage: In-memory data structure
 - No external frameworks or databases.
+
+## 7. Customer ID Validation and Normalization
+
+- Customer IDs must not be empty or contain only whitespace.
+- Leading and trailing whitespace is removed.
+- All customer IDs are converted to uppercase.
+- The same normalization policy is applied across Add, Search, Update, and Delete operations.
+- Duplicate IDs are rejected after normalization.
+
+## 8. How to Run the Application
+
+### Prerequisites
+
+- Python 3.12 or later.
+
+### Run the Application
+
+1. Clone the repository.
+2. Open the project directory.
+3. Run the following command:
+
+```bash
+python main.py
+```
+
+## 9. Running Automated Tests
+
+The project uses Python's built-in `unittest` framework.
+
+To run all tests, execute:
+
+```bash
+python -m unittest -v
+```
+
+The tests cover customer creation, searching, updating, deleting, input validation, duplicate ID handling, and menu behavior.
