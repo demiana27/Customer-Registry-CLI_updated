@@ -8,8 +8,15 @@ import main
 
 class CustomerRegistryTests(unittest.TestCase):
 
-    def setUp(self):
+    def setUp(self):#setUp() is a special method in Python's unittest framework that runs before each test method.
+                    #Purpose:
+                    #Prepare the test environment.
+                    #Reset shared data before every test.
+                    #Make tests independent from each other.
+                    #Prevent one test from affecting another.
         main.customers.clear()
+        
+        
 # Tests that a customer can be added successfully.
 
     @patch("builtins.input", side_effect=["101", "Ahmed", "01012345678", "ahmed@example.com"])
