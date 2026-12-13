@@ -239,5 +239,59 @@ class CustomerRegistryTests(unittest.TestCase):
         self.assertIn("Customer ID cannot be empty", output.getvalue())
         self.assertIn("ABC", main.customers)
 
+    @patch("builtins.input", return_value="")
+    def test_search_with_empty_id(self, mocked_input):
+        output = StringIO()
+        with patch("sys.stdout", output):
+            main.search_customer()
+        self.assertIn("Customer ID cannot be empty", output.getvalue())
+        
+    @patch("builtins.input", return_value="   ")
+    def test_search_with_whitespace_only_id(self, mocked_input):
+        output = StringIO()
+        with patch("sys.stdout", output):
+            main.search_customer()
+
+        self.assertIn("Customer ID cannot be empty", output.getvalue())
+        
+
+# Add —> Empty String
+    @patch("builtins.input", return_value="")
+    def test_add_customer_with_empty_id(self, mocked_input):
+        output = StringIO()    
+        with patch("sys.stdout", output):        
+            main.add_customer()
+        self.assertIn("Customer ID cannot be empty", output.getvalue())    
+        self.assertEqual(main.customers, {})
+
+
+# Update —> Empty String
+    @patch("builtins.input", return_value="")
+    def test_update_customer_with_empty_id(self, mocked_input):
+        main.customers["ABC"] = {        "name": "Ahmed",        "phone": "01012345678",        "email": "ahmed@example.com"    }    
+        output = StringIO()    
+        with patch("sys.stdout", output):        
+            main.update_customer()    
+        self.assertIn("Customer ID cannot be empty", output.getvalue())    
+        self.assertEqual(main.customers["ABC"]["name"], "Ahmed")
+
+
+
+#Delete —> Empty String
+    @patch("builtins.input", return_value="")
+    def test_delete_customer_with_empty_id(self, mocked_input):
+        main.customers["ABC"] = {        "name": "Ahmed",        "phone": "01012345678",        "email": "ahmed@example.com"    }    
+        output = StringIO()    
+        with patch("sys.stdout", output):
+            main.delete_customer()
+        self.assertIn("Customer ID cannot be empty", output.getvalue())    
+        self.assertIn("ABC", main.customers)
+
+
+
+
+
+    
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
